@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export CPATH="$root/headers/usr/include/python3.14:$root/headers/usr/include${CPATH:+:$CPATH}"
+export PYTHONPATH="$root/source${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1
+exec "$root/env/bin/python" "$@"

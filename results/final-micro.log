@@ -1,0 +1,43 @@
+3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] 2.14.0+cu132 3.8.0 NVIDIA GeForce RTX 5060 Ti
+In file included from $ROOT/headers/usr/include/python3.14/pyconfig.h:3,
+                 from $ROOT/headers/usr/include/python3.14/Python.h:14,
+                 from $ROOT/env/lib/python3.14/site-packages/triton/backends/nvidia/driver.c:9:
+$ROOT/headers/usr/include/x86_64-linux-gnu/python3.14/pyconfig.h:2007:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 2007 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from $ROOT/env/lib/python3.14/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from $ROOT/env/lib/python3.14/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+CPU oracle passed with mixed lengths, request remapping and three draft tokens
+1 1 1 miss 2.12 2.112 1.004
+1 4 3 miss 2.696 2.888 0.934
+1 32 4 miss 2.832 2.902 0.976
+1 128 1 miss 2.35 2.304 1.02
+1 128 8 miss 3.728 3.272 1.139
+8 1 1 miss 2.12 2.118 1.001
+8 4 3 miss 3.344 2.896 1.155
+8 32 4 miss 3.504 2.896 1.21
+8 128 1 miss 3.286 2.248 1.462
+8 128 8 miss 6.784 3.272 2.073
+32 1 1 miss 2.176 2.176 1.0
+32 4 3 miss 4.608 2.92 1.578
+32 32 4 miss 7.5 2.966 2.528
+32 128 1 miss 9.264 2.319 3.996
+32 128 8 miss 17.82 3.336 5.342
+64 1 1 miss 2.376 2.344 1.014
+64 4 3 miss 8.404 3.168 2.653
+64 32 4 miss 15.096 3.176 4.753
+64 128 1 miss 19.031 2.512 7.576
+64 128 8 miss 37.32 3.655 10.212
+32 512 4 miss 37.952 14.352 2.644
+64 512 4 miss 76.372 18.3 4.173
+128 128 4 miss 43.292 4.192 10.327
+1 4 64 match 10.296 8.808 1.169
+8 32 4 match 3.568 2.896 1.232
+32 128 8 match 19.8 3.334 5.938
+32 128 8 mixed 18.568 3.328 5.579
+1 1 64 match 10.382 7.616 1.363

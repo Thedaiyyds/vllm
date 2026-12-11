@@ -1,0 +1,53 @@
+Microseconds per launch; medians of 9 rounds, speedup = base / candidate
+1 1 1 miss 2.120 2.112 1.004x
+1 4 3 miss 2.696 2.888 0.934x
+1 32 4 miss 2.832 2.902 0.976x
+1 128 1 miss 2.350 2.304 1.020x
+1 128 8 miss 3.728 3.272 1.139x
+8 1 1 miss 2.120 2.118 1.001x
+8 4 3 miss 3.344 2.896 1.155x
+8 32 4 miss 3.504 2.896 1.210x
+8 128 1 miss 3.286 2.248 1.462x
+8 128 8 miss 6.784 3.272 2.073x
+32 1 1 miss 2.176 2.176 1.000x
+32 4 3 miss 4.608 2.920 1.578x
+32 32 4 miss 7.500 2.966 2.528x
+32 128 1 miss 9.264 2.319 3.996x
+32 128 8 miss 17.820 3.336 5.342x
+64 1 1 miss 2.376 2.344 1.014x
+64 4 3 miss 8.404 3.168 2.653x
+64 32 4 miss 15.096 3.176 4.753x
+64 128 1 miss 19.031 2.512 7.576x
+64 128 8 miss 37.320 3.655 10.212x
+32 512 4 miss 37.952 14.352 2.644x
+64 512 4 miss 76.372 18.300 4.173x
+128 128 4 miss 43.292 4.192 10.327x
+1 4 64 match 10.296 8.808 1.169x
+8 32 4 match 3.568 2.896 1.232x
+32 128 8 match 19.800 3.334 5.938x
+32 128 8 mixed 18.568 3.328 5.579x
+1 1 64 match 10.382 7.616 1.363x
+e2e metric, median milliseconds A/B, median paired time saving %, min/max, positive rounds
+128 64 elapsed_ms 1652.984 1651.613 -0.003 -0.266 0.601 6 / 12
+128 64 after_first_step_ms 1360.004 1358.460 0.095 -0.163 0.638 8 / 12
+64 64 elapsed_ms 951.652 950.288 0.143 -0.931 0.896 6 / 12
+64 64 after_first_step_ms 789.263 788.628 0.115 -0.211 0.353 11 / 12
+32 32 elapsed_ms 579.902 580.184 -0.063 -1.640 1.229 4 / 12
+32 32 after_first_step_ms 527.275 527.724 -0.069 -0.403 0.460 4 / 12
+1 4 elapsed_ms 301.479 301.544 -0.041 -0.702 0.259 5 / 12
+1 4 after_first_step_ms 294.963 295.001 -0.044 -0.689 0.265 6 / 12
+extended metric, median milliseconds A/B, median paired time saving %, min/max, positive rounds
+64 256 elapsed_ms 1358.021 1354.122 0.240 -0.386 0.776 9 / 12
+64 256 after_first_step_ms 790.519 787.695 0.360 -0.141 0.628 11 / 12
+aa metric, median milliseconds A/B, median paired time saving %, min/max, positive rounds
+128 64 elapsed_ms 1640.065 1639.987 -0.025 -0.275 0.091 4 / 8
+128 64 after_first_step_ms 1355.623 1356.330 -0.029 -0.139 0.070 4 / 8
+64 64 elapsed_ms 945.733 943.973 0.143 -0.484 0.653 4 / 8
+64 64 after_first_step_ms 787.815 786.760 0.115 -0.052 0.375 6 / 8
+HTTP elapsed ms; each column is the median of eight warm requests in an independent server boot
+64 A1=811.453 B1=807.322 B2=810.252 A2=806.231 paired time savings(%) 0.509 -0.499
+256 A1=1037.244 B1=1018.327 B2=1035.603 A2=1023.196 paired time savings(%) 1.824 -1.213
+Interleaved HTTP; 12 randomized triads, A and C baseline, B candidate
+short64 A/B/C ms 1527.354 1523.647 1526.207 paired A/B savings %, median, range, sign interval 0.228 0.078 1.866 0.137 0.394 wins 12 A/A median and range % 0.059 -1.578 1.686
+long24 A/B/C ms 1507.549 1506.038 1507.301 paired A/B savings %, median, range, sign interval 0.123 -0.133 1.160 0.058 0.318 wins 11 A/A median and range % 0.006 -1.582 2.120
+long192 A/B/C ms 1831.147 1817.552 1830.452 paired A/B savings %, median, range, sign interval 0.770 0.245 1.170 0.557 0.855 wins 12 A/A median and range % 0.152 -0.272 0.342
